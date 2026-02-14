@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>MyRestaurant - Mes Avis</title>
+
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Dancing+Script:400,700|Poppins:400,600,700&display=swap" rel="stylesheet">
+
+  <style>
+    .review-container { background: white; border-radius: 15px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+    .star-rating { color: #ffbe33; font-size: 1.5rem; cursor: pointer; }
+    .status-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+    .status-PENDING { background: #ffeeba; color: #856404; }
+    .status-APPROVED { background: #c3e6cb; color: #155724; }
+    .status-REJECTED { background: #f5c6cb; color: #721c24; }
+    .btn-submit { background-color: #ffbe33; color: white; border-radius: 30px; padding: 10px 30px; border: none; }
+    .btn-submit:hover { background-color: #e69c00; }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html"><span>MyRestaurant</span></a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="book_section layout_padding">
+    <div class="container">
+      <div class="heading_container text-center">
+        <h2 style="font-family: 'Dancing Script', cursive; font-size: 3rem; margin-bottom: 30px;">Votre avis compte</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-md-5">
+          <div class="review-container">
+            <h4>Laisser un commentaire</h4>
+            <hr>
+            <div class="form-group">
+              <label>Note :</label>
+              <select id="rating" class="form-control">
+                <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+                <option value="4">⭐⭐⭐⭐ (Très bon)</option>
+                <option value="3">⭐⭐⭐ (Moyen)</option>
+                <option value="2">⭐⭐ (Décevant)</option>
+                <option value="1">⭐ (Mauvais)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Votre message :</label>
+              <textarea id="comment" class="form-control" rows="4" placeholder="Qu'avez-vous pensé de nos plats ?"></textarea>
+            </div>
+            <button onclick="submitReview()" class="btn-submit w-100">Envoyer mon avis</button>
+          </div>
+        </div>
+
+        <div class="col-md-7">
+          <div class="review-container">
+            <h4>Historique de mes avis</h4>
+            <hr>
+            <div id="my-reviews-list">
+              <p class="text-center">Chargement de vos avis...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="src/Model/avis.js"></script>
+</body>
+</html>

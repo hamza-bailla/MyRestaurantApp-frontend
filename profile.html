@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>MyRestaurant - Profil</title>
+
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    /* Styles pour le menu Admin */
+    .admin-card {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 25px;
+      border-left: 5px solid #ffbe33;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    .admin-menu-btn {
+      display: flex;
+      align-items: center;
+      background: #222831;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: all 0.3s;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+    .admin-menu-btn i { margin-right: 15px; color: #ffbe33; }
+    .admin-menu-btn:hover {
+      background: #333b47;
+      color: #ffbe33;
+      transform: translateX(5px);
+    }
+    .btn-logout {
+      background-color: #ff4444;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 45px;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+    .btn-logout:hover { background-color: #cc0000; }
+
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html">
+            <span>MyRestaurant</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="book_section layout_padding">
+    <div class="container">
+      <div class="heading_container mb-4">
+        <h2>Mon <span>Profil</span></h2>
+      </div>
+
+      <div class="row">
+        <div class="col-md-5">
+          <div class="form_container" style="background: #222831; padding: 30px; border-radius: 15px; color: white;">
+            <div class="profile-detail mb-3">
+              <label style="color: #ffbe33; font-weight: bold;">Nom complet :</label>
+              <p id="user-name" style="font-size: 1.1rem; margin-bottom:0;">Chargement...</p>
+            </div>
+            
+            <div class="profile-detail mb-3">
+              <label style="color: #ffbe33; font-weight: bold;">Email :</label>
+              <p id="user-email" style="margin-bottom:0;">Chargement...</p>
+            </div>
+
+            <div class="profile-detail mb-3">
+              <label style="color: #ffbe33; font-weight: bold;">Rôle :</label><br>
+              <span class="badge" id="user-role" style="background-color: #ffbe33; color: #000; padding: 5px 15px;">CLIENT</span>
+            </div>
+
+            <div class="btn-box mt-4">
+              <a href="edit-profile.html" class="order_online">Modifier mes infos</a>
+            </div>
+            <button id="logoutbtn" class="btn-logout">Déconnexion</button>
+          </div>
+        </div>
+
+        <div class="col-md-7" id="admin-section" style="display: none;">
+          <div class="admin-card">
+            <h4 class="mb-4" style="font-family: 'Dancing Script', cursive; font-weight: bold;">Panneau d'administration</h4>
+            
+            <div class="admin-options">
+              <a href="admin-user.html" class="admin-menu-btn">
+                <i class="fa fa-users"></i> Gestion des Utilisateurs (Livreurs)
+              </a>
+              <a href="admin_products.html" class="admin-menu-btn">
+                <i class="fa fa-cutlery"></i> Gestion des Produits
+              </a>
+              <a href="commandes.html" class="admin-menu-btn">
+                <i class="fa fa-shopping-basket"></i> Gestion des Commandes
+              </a>
+              <a href="admin-stats.html" class="admin-menu-btn">
+                <i class="fa fa-bar-chart"></i> Statistiques du Restaurant
+              </a>
+              <a href="admin-avis.html" class="admin-menu-btn">
+                <i class="fa fa-comments"></i> Modération des Avis Clients
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-7" id="client-section" style="display: none;">
+        <div class="admin-card">
+          <h4 class="mb-4" style="font-family: 'Dancing Script', cursive; font-weight: bold; color: #ffbe33;">
+            Bienvenue dans votre espace
+          </h4>
+          
+          <div class="client-options"> <a href="my-orders.html" class="admin-menu-btn">
+              <i class="fa fa-history"></i> Mon Historique de Commandes
+            </a>
+            
+            <a href="menu.html" class="admin-menu-btn">
+              <i class="fa fa-shopping-cart"></i> Passer une commande
+            </a>
+            
+            <a href="avis.html" class="admin-menu-btn">
+              <i class="fa fa-star"></i> Mes Avis sur les plats
+            </a>
+            
+            <a href="profile-edit.html" class="admin-menu-btn">
+              <i class="fa fa-user-cog"></i> Modifier mon profil
+            </a>
+
+          </div>
+        </div>
+        </div>
+        <div class="col-md-7" id="employee-section" style="display: none;">
+            <div class="admin-card">
+              <h4 class="mb-4" style="font-family: 'Dancing Script', cursive; font-weight: bold; color: #ffbe33;">
+                Espace Gestion (Employé)
+              </h4>
+              
+              <div class="client-options">
+                <a href="commandes.html" class="admin-menu-btn">
+                  <i class="fa fa-clipboard-list"></i> Gérer & Assigner les Commandes
+                </a>
+                
+                <a href="dashboardEmployee.html" class="admin-menu-btn">
+                  <i class="fa fa-truck"></i> Liste des Livreurs Disponibles
+                </a>
+                
+                <a href="profile-edit.html" class="admin-menu-btn">
+                  <i class="fa fa-user-cog"></i> Modifier mon profil
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-7" id="delivery-section" style="display: none;">
+          <div class="admin-card">
+            <h4 class="mb-4" style="font-family: 'Dancing Script', cursive; font-weight: bold; color: #ffbe33;">
+              Espace Livreur
+            </h4>
+            
+            <div class="client-options">
+              <a href="dashboardLivreur.html" class="admin-menu-btn">
+                <i class="fa fa-motorcycle"></i> Mon Service & Commande Active
+              </a>
+              
+              <a href="mes-livraisons.html" class="admin-menu-btn">
+                <i class="fa fa-archive"></i> Historique de mes courses
+              </a>
+              
+              <a href="profile-edit.html" class="admin-menu-btn">
+                <i class="fa fa-gears"></i> Paramètres du compte
+              </a>
+            </div>
+          </div>
+        </div>
+
+        </div>
+
+        <div class="col-md-7" id="user-image-box">
+          <div class="img-box text-center">
+             <img src="images/about-img.png" alt="" style="width: 100%; max-width: 400px;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <p>&copy; 2026 Tous droits réservés par MyRestaurant Restaurant</p>
+    </div>
+  </footer>
+
+  <script src="src/Model/profile.js"></script>
+</body>
+</html>

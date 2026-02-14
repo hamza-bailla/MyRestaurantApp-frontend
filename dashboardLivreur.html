@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>MyRestaurant - Espace Livreur</title>
+
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600,700&display=swap" rel="stylesheet">
+
+  <style>
+    .livreur-dashboard { padding: 40px 0; background-color: #f8f9fa; min-height: 100vh; }
+    .status-card { background: white; border-radius: 15px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; text-align: center; }
+    .order-active-card { background: #222831; color: white; border-radius: 15px; padding: 25px; display: none; /* Caché si pas de commande */ }
+    .status-indicator { width: 15px; height: 15px; border-radius: 50%; display: inline-block; margin-right: 10px; }
+    .online { background-color: #28a745; box-shadow: 0 0 10px #28a745; }
+    .offline { background-color: #dc3545; }
+    .btn-status { border-radius: 30px; padding: 10px 30px; font-weight: bold; text-transform: uppercase; transition: 0.3s; }
+    .order-item-list { border-top: 1px solid #444; padding-top: 15px; margin-top: 15px; }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html"><span>MyRestaurant Delivery</span></a>
+          <button class="btn btn-danger btn-sm" onclick="logout()">Déconnexion</button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="livreur-dashboard">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="status-card">
+            <h4 id="livreur-name">Chargement...</h4>
+            <div class="my-4">
+              <span id="status-dot" class="status-indicator offline"></span>
+              <span id="status-text" class="font-weight-bold">HORS-SERVICE</span>
+            </div>
+            <button id="btn-toggle-service" class="btn btn-warning btn-status w-100" onclick="toggleService()">
+              Prendre mon service
+            </button>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div id="waiting-msg" class="text-center p-5 border rounded bg-white">
+            <i class="fa fa-clock-o fa-3x mb-3 text-warning"></i>
+            <h5>En attente de commandes...</h5>
+            <p class="text-muted">Assurez-vous d'être "En service" pour apparaître dans la file FIFO du restaurant.</p>
+          </div>
+
+          <div id="order-card" class="order-active-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 class="text-warning">Commande en cours !</h3>
+              <span class="badge badge-light">ID: #<span id="order-id"></span></span>
+            </div>
+            
+            <div class="row">
+              <div class="col-sm-6">
+                <p><strong><i class="fa fa-user"></i> Client:</strong> <br> <span id="client-name"></span></p>
+                <p><strong><i class="fa fa-phone"></i> Téléphone:</strong> <br> <span id="client-phone"></span></p>
+              </div>
+              <div class="col-sm-6">
+                <p><strong><i class="fa fa-map-marker"></i> Adresse:</strong> <br> <span id="client-address"></span></p>
+              </div>
+            </div>
+
+            <div class="order-item-list" id="order-items">
+              </div>
+
+            <div class="mt-4">
+              <button class="btn btn-success btn-lg btn-block" onclick="finaliserLivraison()">
+                <i class="fa fa-check-circle"></i> LIVRAISON TERMINÉE
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="src/Model/dashboardLivreur.js"></script>
+</body>
+</html>

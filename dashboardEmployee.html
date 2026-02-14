@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>MyRestaurant - Gestion des Livreurs</title>
+
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Dancing+Script:400,700|Poppins:400,600,700&display=swap" rel="stylesheet">
+
+  <style>
+    .livreur_section {
+      padding: 90px 0;
+      min-height: 100vh;
+      background-color: #f8f9fa;
+    }
+
+    .queue-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .table thead th {
+      border-top: none;
+      color: #222831;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .badge-fifo {
+      background-color: #ffbe33;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .next-label {
+      background-color: #28a745;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-assign {
+      background-color: #ffbe33;
+      color: white;
+      border-radius: 25px;
+      padding: 5px 20px;
+      border: none;
+      transition: all 0.3s;
+    }
+
+    .btn-assign:hover {
+      background-color: #e69c00;
+      transform: translateY(-2px);
+    }
+
+    .btn-assign:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      background-color: #222831;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html">
+            <span>MyRestaurant</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span> </span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+              <li class="nav-item"><a class="nav-link" href="admin-dashboard.html">Dashboard</a></li>
+              <li class="nav-item active"><a class="nav-link" href="LivreurDisponible.html">File Livreurs</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="livreur_section">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2 style="font-family: 'Dancing Script', cursive; font-size: 3rem; margin-bottom: 10px;">
+          Gestion de la File d'Attente
+        </h2>
+        <p class="mb-5">Le premier arrivé est le premier servi</p>
+      </div>
+
+      <div class="queue-card">
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Ordre</th>
+                <th>Livreur</th>
+                <th>Véhicule</th>
+                <th>Disponible depuis</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="livreur-queue-body">
+              <tr>
+                <td colspan="5" class="text-center">Chargement de la liste...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-4 text-center">
+        <small class="text-muted">
+          <i class="fa fa-info-circle"></i> Cette liste est mise à jour automatiquement selon l'heure de disponibilité des livreurs.
+        </small>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="src/Model/dashboardEmployee.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script>
+    // Sécurité du Dashboard
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (!user) {
+        // Si pas d'utilisateur dans le stockage, on renvoie vers le login
+        window.location.href = "login.html"; 
+    }
+    console.log(user);
+</script>
+    <meta charset="utf-8" />
+    <title>MyRestaurant - Admin Produits</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="css/font-awesome.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <style>
+        .admin_section { padding: 50px 0; background-color: #222831; color: white; min-height: 100vh; }
+        .auth_card { background: white; color: #222831; padding: 30px; border-radius: 15px; margin-bottom: 30px; }
+        .auth_card input, .auth_card select, .auth_card textarea { 
+            width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 10px; margin-bottom: 10px; 
+        }
+        .btn_add { background-color: #ffbe33; color: white; border-radius: 25px; padding: 10px 20px; border: none; font-weight: bold; width: 100%; }
+        .product_table { background: white; color: #222831; border-radius: 15px; overflow: hidden; }
+        .table thead { background: #ffbe33; color: white; }
+        .btn-action { cursor: pointer; margin-right: 5px; }
+    </style>
+</head>
+<body>
+    <section class="admin_section">
+        <div class="container">
+            <h2 class="text-center mb-4" style="font-family: 'Dancing Script', cursive; color: #ffbe33;">Gestion du Menu</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="auth_card">
+                        <h4 id="formTitle">Ajouter un Plat</h4>
+                        <form id="productForm">
+                            <input type="hidden" id="productId">
+                            <input type="text" id="p_name" placeholder="Nom du plat" required>
+                            <input type="number" step="0.01" id="p_price" placeholder="Prix (DH)" required>
+                            <select id="p_category">
+                                <option value="Pizza">Pizza</option>
+                                <option value="Burger">Burger</option>
+                                <option value="Pasta">Pasta</option>
+                                <option value="Fries">Fries</option>
+                            </select>
+                            <textarea id="p_desc" placeholder="Description"></textarea>
+                            <button type="submit" class="btn_add" id="btnSubmit">Enregistrer le produit</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="product_table p-3">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Prix</th>
+                                    <th>Catégorie</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productList">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="src/Model/admin_products.js"></script>
+   
+</body>
+</html>

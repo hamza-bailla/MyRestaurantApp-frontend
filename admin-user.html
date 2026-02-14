@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Gestion du Personnel - MyRestaurant</title>
+
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.3/css/bootstrap.min.css" />
+  <link href="css/style.css" rel="stylesheet" />
+  
+  <style>
+    .user_table_section {
+      background-color: #ffffff;
+    }
+    .user_card {
+      border: none;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      border-radius: 15px;
+      overflow: hidden;
+      margin-top: 30px;
+    }
+    .table thead {
+      background-color: #222831;
+      color: #ffffff;
+    }
+    .role-badge {
+      font-weight: 600;
+      padding: 5px 15px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    .role-CLIENT { background-color: #e1f5fe; color: #0288d1; }
+    .role-DELIVERY { background-color: #fff3e0; color: #ef6c00; }
+    .role-EMPLOYEE { background-color: #f3e5f5; color: #7b1fa2; }
+    .role-ADMIN { background-color: #ffebee; color: #c62828; }
+
+    .action-btn {
+      background-color: #ffbe33;
+      color: #ffffff;
+      border-radius: 30px;
+      border: none;
+      padding: 5px 15px;
+      font-size: 13px;
+      transition: all 0.3s;
+    }
+    .action-btn:hover {
+      background-color: #e69c00;
+    }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html">
+            <span>MyRestaurant</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="user_table_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>Gestion des <span>Utilisateurs</span></h2>
+        <p>Promouvoir des clients en Livreurs ou Employés</p>
+      </div>
+
+      <div class="user_card">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Téléphone</th>
+                <th>Rôle Actuel</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-list">
+              <tr>
+                <td colspan="5" class="text-center">Chargement de la liste...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="src/Model/admin-user.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title> MyRestaurant - Connexion </title>
+
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .login_container {
+      padding: 90px 0;
+      background-color: #222831;
+      color: white;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+    .login_card {
+      background: white;
+      color: #222831;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .login_card input {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 25px;
+      padding: 12px 20px;
+      margin-bottom: 15px;
+      outline: none;
+    }
+    .btn_login {
+      background-color: #ffbe33;
+      color: white;
+      border-radius: 25px;
+      padding: 10px 30px;
+      border: none;
+      width: 100%;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .btn_login:hover {
+      background-color: #e69c00;
+    }
+    .social_login hr {
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html">
+            <span>MyRestaurant</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span> </span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav  mx-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+              <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">À propos</a></li>
+              <li class="nav-item"><a class="nav-link" href="book.html">Réserver</a></li>
+            </ul>
+            <div class="user_option">
+              <a href="login.html" class="user_link active"><i class="fa fa-user" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="login_container">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="login_card">
+            <div class="heading_container heading_center mb-4">
+              <h2 style="font-family: 'Dancing Script', cursive;">Connexion</h2>
+              <p>Connectez-vous pour passer commande</p>
+            </div>
+            <form id="authForm">
+              <input type="text" id="mail" placeholder="Numéro de téléphone ou Email" required />
+              <input type="password" id="password" placeholder="Mot de passe" required />
+              <div class="text-right mb-3">
+                <a href="#" class="small text-muted">Mot de passe oublié ?</a>
+              </div>
+              <p id="result"></p>
+              <button type="submit" id="submitbtn" class="btn_login">Se Connecter</button>
+            </form>
+            <div class="social_login text-center mt-4">
+              <p>Vous n'avez pas de compte ? <a href="signup.html" class="text-warning font-weight-bold">Inscription</a></p>
+              <hr>
+              <a href="index.html" class="btn btn-outline-dark btn-sm rounded-pill">Continuer en tant qu'invité</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="js/custom.js"></script>
+
+  <script type="module" src="src/Model/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title> MyRestaurant - Inscription </title>
+
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .auth_section {
+      padding: 90px 0;
+      background-color: #222831;
+      color: white;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+    }
+    .auth_card {
+      background: white;
+      color: #222831;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .auth_card input {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 25px;
+      padding: 12px 20px;
+      margin-bottom: 15px;
+      outline: none;
+    }
+    .auth_card input:focus {
+      border-color: #ffbe33;
+    }
+    .btn_auth {
+      background-color: #ffbe33;
+      color: white;
+      border-radius: 25px;
+      padding: 12px 30px;
+      border: none;
+      width: 100%;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 10px;
+      transition: all 0.3s;
+    }
+    .btn_auth:hover {
+      background-color: #e69c00;
+    }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html">
+            <span>MyRestaurant</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class=""> </span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav  mx-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Accueil</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="menu.html">Menu</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">À propos</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="book.html">Réserver</a>
+              </li>
+            </ul>
+            <div class="user_option">
+              <a href="login.html" class="user_link">
+                <i class="fa fa-user" aria-hidden="true"></i>
+              </a>
+              <a class="cart_link" href="#">
+                <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+              </a>
+              <form class="form-inline">
+                <button class="btn  my-2 my-sm-0 nav_search-btn" type="submit">
+                  <i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+              </form>
+              <a href="menu.html" class="order_online">
+                Commander en ligne
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    </div>
+
+  <section class="auth_section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="auth_card">
+            <div class="heading_container heading_center mb-4">
+              <h2 style="font-family: 'Dancing Script', cursive;">Inscription</h2>
+              <p>Rejoignez la communauté MyRestaurant</p>
+            </div>
+            
+            <form id="signupForm">
+              <input type="text" id="name" placeholder="Nom Complet" required />
+              <input type="email" id="email" placeholder="Adresse Email" required />
+              <input type="tel" id="phone" placeholder="Téléphone" required />
+              <input type="text" id="adresse" placeholder="Addresse" required />
+              <input type="password" id="password" placeholder="Mot de passe" required />
+              <input type="password" id="confirm_password" placeholder="Confirmer le mot de passe" required />
+  
+              <div id="result" style="margin-bottom: 15px; text-align: center; font-weight: bold;"></div>
+
+              <button type="submit" class="btn_auth">Créer mon compte</button>
+            </form>
+
+            <div class="text-center mt-3">
+              <p>Déjà inscrit ? <a href="login.html" class="text-warning font-weight-bold">Se connecter</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="js/custom.js"></script>
+
+  <script type="module" src="src/Model/signup.js"></script>
+</body>
+
+</html>
